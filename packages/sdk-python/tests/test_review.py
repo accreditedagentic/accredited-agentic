@@ -123,6 +123,18 @@ class Drip:
             seen = b""
             while b"\r\n\r\n" not in seen:
                 seen += conn.recv(65536)
+            # Read the request body too. Closing with it unread makes Linux reset the connection, and the
+            # reset can reach the client before the answer does.
+            head, _, rest = seen.partition(b"\r\n\r\n")
+            declared = [
+                line.split(b":", 1)[1] for line in head.split(b"\r\n") if line.lower().startswith(b"content-length:")
+            ]
+            missing = (int(declared[0]) if declared else 0) - len(rest)
+            while missing > 0:
+                chunk = conn.recv(65536)
+                if not chunk:
+                    break
+                missing -= len(chunk)
             self.requests += 1
             conn.sendall(self.head)
             for byte in self.tail:
