@@ -4,7 +4,8 @@ For people integrating an agent with Accredited Agentic, and for people operatin
 alpha (0.2.0): the SDKs are installed from a built tarball or wheel, only sandbox tools exist, and nothing
 has been independently reviewed. Start with [What is Accredited Agentic](OVERVIEW.md) and
 [Getting started](GETTING-STARTED.md); read [KNOWN-LIMITATIONS.md](../../KNOWN-LIMITATIONS.md) before
-relying on anything. The same guides are served at `/docs` on the site.
+relying on anything. The same guides are served at `/docs` on the site. The SDK source, samples and these
+guides are public at <https://github.com/accreditedagentic/accredited-agentic> under Apache-2.0.
 
 ## Start here
 
