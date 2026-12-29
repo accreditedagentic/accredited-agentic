@@ -55,10 +55,20 @@ class Stub:
                     answer = stub.answers.pop(0) if len(stub.answers) > 1 else stub.answers[0]
                     stub.in_flight += 1
                     stub.max_in_flight = max(stub.max_in_flight, stub.in_flight)
+                self.counted = True
                 try:
                     self.answer(answer, call)
                 finally:
-                    with stub.lock:
+                    self.leave()
+
+            def leave(self):
+                # Called before the last bytes of an answer are written, and again when the handler ends.
+                # The client may send its next request as soon as it has the answer, which can be before
+                # this thread runs again; counting this request as over only afterwards would report two
+                # in flight for a client that sends one at a time.
+                with stub.lock:
+                    if self.counted:
+                        self.counted = False
                         stub.in_flight -= 1
 
             def answer(self, answer, call):
@@ -81,6 +91,7 @@ class Stub:
                     for k, v in headers.items():
                         self.send_header(k, v)
                     self.end_headers()
+                    self.leave()
                     self.wfile.write(payload)
                     self.wfile.flush()
                     self.close_connection = True
@@ -91,6 +102,7 @@ class Stub:
                 self.send_header("content-type", "application/json")
                 self.send_header("content-length", str(len(payload)))
                 self.end_headers()
+                self.leave()
                 self.wfile.write(payload)
 
             do_GET = do_POST = handle_one
