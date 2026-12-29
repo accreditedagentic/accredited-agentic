@@ -1,6 +1,7 @@
 """Runs, model calls, failure classification and the local run limits."""
 
 import asyncio
+import io
 import json
 import re
 import socket
@@ -530,8 +531,8 @@ def _chained():
         (PermissionError("x"), "tool", "permission"),
         (_error("AuthenticationError"), "model", "permission"),
         (_error("ApiError", status_code=503), "model", "infrastructure"),
-        (urllib.error.HTTPError("http://x", 502, "Bad Gateway", {}, None), None, "infrastructure"),
-        (urllib.error.HTTPError("http://x", 404, "Not Found", {}, None), "tool", "tool"),
+        (urllib.error.HTTPError("http://x", 502, "Bad Gateway", {}, io.BytesIO(b"")), None, "infrastructure"),
+        (urllib.error.HTTPError("http://x", 404, "Not Found", {}, io.BytesIO(b"")), "tool", "tool"),
         (urllib.error.URLError("refused"), "tool", "infrastructure"),
         (ConnectionResetError("x"), "tool", "infrastructure"),
         (socket.gaierror(8, "nodename nor servname provided"), None, "infrastructure"),
