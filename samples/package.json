@@ -1,0 +1,13 @@
+{
+  "name": "accredited-agentic-samples",
+  "private": true,
+  "type": "module",
+  "description": "Sample agents for Accredited Agentic. Install the SDK next to these: see README.md.",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "6.0.3"
+  }
+}

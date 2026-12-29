@@ -1,0 +1,55 @@
+{
+  "name": "Every credit needs a person, from an allowlist of recipients",
+  "doc": {
+    "schemaVersion": 1,
+    "rules": [
+      { "id": "read", "tool": "sandbox_crm", "action": "customer.read", "effect": "allow" },
+      {
+        "id": "credits",
+        "tool": "sandbox_crm",
+        "action": "credit.apply",
+        "effect": "require_approval",
+        "money": { "currency": "USD", "autoApproveMaxMinor": 100000, "hardMaxMinor": 100000 },
+        "recipientAllowlist": ["acct_1093", "acct_2210"]
+      }
+    ],
+    "approval": { "ttlMinutes": 30 }
+  },
+  "examples": [
+    {
+      "label": "$120 credit to a listed account",
+      "tool": "sandbox_crm",
+      "action": "credit.apply",
+      "amountMinor": 12000,
+      "currency": "USD",
+      "recipient": "acct_1093",
+      "expect": ["REQUIRE_APPROVAL", "APPROVAL_REQUIRED"]
+    },
+    {
+      "label": "$120 credit to an unlisted account",
+      "tool": "sandbox_crm",
+      "action": "credit.apply",
+      "amountMinor": 12000,
+      "currency": "USD",
+      "recipient": "acct_9999",
+      "expect": ["DENY", "RECIPIENT_NOT_ALLOWED"]
+    },
+    {
+      "label": "$120 credit with no recipient",
+      "tool": "sandbox_crm",
+      "action": "credit.apply",
+      "amountMinor": 12000,
+      "currency": "USD",
+      "expect": ["DENY", "RECIPIENT_REQUIRED"]
+    },
+    {
+      "label": "$1,500 credit",
+      "tool": "sandbox_crm",
+      "action": "credit.apply",
+      "amountMinor": 150000,
+      "currency": "USD",
+      "recipient": "acct_1093",
+      "expect": ["DENY", "HARD_LIMIT_EXCEEDED"]
+    }
+  ]
+}

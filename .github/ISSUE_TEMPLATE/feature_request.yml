@@ -1,0 +1,55 @@
+name: Feature request
+description: Something you need that the product, an SDK or the API does not do.
+title: 'Feature: '
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check KNOWN-LIMITATIONS.md first: it lists what is not built. A request for something listed there
+        is still useful, because it tells us what matters to you.
+
+        Do not report a security vulnerability here. Follow SECURITY.md instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation and what gets in the way today. Use test data; no keys or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+      description: What you would like to exist. A sketch of the call or the screen is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do instead today
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - TypeScript SDK
+        - Python SDK
+        - API
+        - MCP gateway and tool connectors
+        - Policies and approvals
+        - Monitoring and alerts
+        - Dashboard
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Is this about monitoring or enforcement?
+      description: Monitoring reports what an agent did. Enforcement decides before a tool is called, and exists only for tools connected to the gateway.
+      options:
+        - Monitoring (wrap, observe)
+        - Enforcement (authorize and execute, or MCP through the gateway)
+        - Both
+        - Neither

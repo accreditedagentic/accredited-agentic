@@ -1,0 +1,40 @@
+{
+  "name": "Wildcards: allow a tool's actions, deny one family, and what a wildcard cannot do",
+  "doc": {
+    "schemaVersion": 1,
+    "rules": [
+      { "id": "email-any", "tool": "sandbox_email", "action": "*", "effect": "allow" },
+      { "id": "no-contact-exports", "tool": "sandbox_email", "action": "contacts.*", "effect": "deny" },
+      { "id": "crm-any", "tool": "sandbox_crm", "action": "*", "effect": "allow" }
+    ],
+    "approval": { "ttlMinutes": 60 }
+  },
+  "examples": [
+    {
+      "label": "send a message",
+      "tool": "sandbox_email",
+      "action": "message.send",
+      "expect": ["ALLOW", "WITHIN_POLICY"]
+    },
+    {
+      "label": "export contacts (a matching deny always wins)",
+      "tool": "sandbox_email",
+      "action": "contacts.export",
+      "expect": ["DENY", "EXPORT_RESTRICTED"]
+    },
+    {
+      "label": "read a customer",
+      "tool": "sandbox_crm",
+      "action": "customer.read",
+      "expect": ["ALLOW", "WITHIN_POLICY"]
+    },
+    {
+      "label": "apply a credit under a rule with no money limits",
+      "tool": "sandbox_crm",
+      "action": "credit.apply",
+      "amountMinor": 5000,
+      "currency": "USD",
+      "expect": ["DENY", "MONEY_RULE_MISSING"]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+name: Documentation
+description: A guide, README or example that is wrong, unclear or missing.
+title: 'Docs: '
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The guides are in docs/guides and are served at /docs on the site.
+
+        Do not report a security vulnerability here. Follow SECURITY.md instead.
+  - type: input
+    id: page
+    attributes:
+      label: Which page
+      description: The file path or the address of the page, and the section.
+      placeholder: 'docs/guides/GETTING-STARTED.md, "Run the snippet"'
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - It says something that is not true
+        - An example does not run
+        - It is unclear
+        - Something is missing
+        - A link is broken
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Detail
+      description: What the page says, and what you found instead. For an example that does not run, include the error (without keys).
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording

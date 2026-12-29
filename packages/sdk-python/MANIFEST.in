@@ -1,0 +1,4 @@
+# What goes into the source archive besides the package itself.
+include README.md CHANGELOG.md LICENSE
+prune tests
+prune examples

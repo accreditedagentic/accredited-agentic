@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accredited-agentic"
+# Keep equal to VERSION in src/accredited_agentic/_client.py; tests/test_release.py checks it.
+version = "0.2.0"
+description = "Accredited Agentic Python SDK: report what an AI agent does, and authorize and run its actions through the Accredited Agentic gateway."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Accredited Agentic" }]
+keywords = ["accredited-agentic", "ai-agents", "agent-governance", "policy", "authorization", "audit", "sdk"]
+dependencies = []
+classifiers = [
+  # PUBLISH GATE. PyPI refuses any upload that carries a "Private ::" classifier. Remove this one line,
+  # and only this line, when the owner has authorized publication (see "Publishing" in README.md).
+  "Private :: Do Not Upload",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+
+# Development only. The SDK itself has no dependencies.
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10", "build>=1.2", "twine>=6.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+accredited_agentic = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+
+[tool.coverage.run]
+source = ["accredited_agentic"]
+branch = true
+
+[tool.coverage.report]
+# Lines and branches together. The branch-only figure is printed by scripts/sdk-py-test.mjs.
+fail_under = 85
+show_missing = true
+exclude_also = ["assert .* is not None"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP", "S"]
+ignore = [
+  "E501",   # line length is left to the formatter
+  "UP006", "UP007", "UP035", "UP045",  # typing.Optional/Dict keep the source importable on 3.9
+  "S101",   # assert is how pytest works, and narrows types in the client
+  "S110",   # the on_error hook is deliberately not allowed to raise into the agent
+  "S311",   # random is used for retry jitter, not for secrets
+  "S310",   # the scheme is checked in Client.__init__
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "E731"]
+"examples/*" = ["E402", "S"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"  # the oldest target this mypy accepts; 3.9 is covered by running the tests on it
+files = ["src"]

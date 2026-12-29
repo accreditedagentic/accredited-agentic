@@ -1,0 +1,24 @@
+{
+  "name": "accredited-agentic",
+  "private": true,
+  "type": "module",
+  "description": "Accredited Agentic SDKs, samples and documentation.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/sdk-typescript"
+  ],
+  "scripts": {
+    "build": "node packages/sdk-typescript/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/sdk-typescript/tsconfig.build.json --noEmit --emitDeclarationOnly false"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}

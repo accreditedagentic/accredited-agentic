@@ -1,0 +1,79 @@
+name: Bug report
+description: Something does not work as the documentation says it should.
+title: 'Bug: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not report a security vulnerability here.** Follow SECURITY.md instead.
+
+        Never paste an API key, a password or anyone's personal data. Use test data only.
+        Check KNOWN-LIMITATIONS.md and docs/guides/TROUBLESHOOTING.md first: a known limitation is not a bug.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - TypeScript SDK
+        - Python SDK
+        - API
+        - MCP gateway
+        - Dashboard
+        - Documentation or samples
+        - Local development stack
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Hosted alpha (accreditedagentic.web.app)
+        - Local stack (npm run dev)
+        - Both
+        - Not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The smallest set of steps or code that shows the problem. Remove keys and personal data.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: For an SDK or API error, include its code, status, category and correlationId.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SDK version or commit
+      description: VERSION (TypeScript) or __version__ (Python), or the commit you built from.
+      placeholder: '0.2.0'
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and operating system
+      placeholder: 'Node 22.3 on macOS 15, or Python 3.11 on Ubuntu 24.04'
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: This is not a security vulnerability.
+          required: true
+        - label: The report contains no API key, password or personal data.
+          required: true

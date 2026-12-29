@@ -1,0 +1,42 @@
+{
+  "name": "A hard spending limit with no approval step",
+  "doc": {
+    "schemaVersion": 1,
+    "rules": [
+      { "id": "quotes", "tool": "sandbox_purchasing", "action": "quote.compare", "effect": "allow" },
+      {
+        "id": "orders",
+        "tool": "sandbox_purchasing",
+        "action": "order.create",
+        "effect": "allow",
+        "description": "Equal limits: up to $5,000 runs, anything above is refused.",
+        "money": { "currency": "USD", "autoApproveMaxMinor": 500000, "hardMaxMinor": 500000 }
+      }
+    ],
+    "approval": { "ttlMinutes": 60 }
+  },
+  "examples": [
+    {
+      "label": "order $5,000.00",
+      "tool": "sandbox_purchasing",
+      "action": "order.create",
+      "amountMinor": 500000,
+      "currency": "USD",
+      "expect": ["ALLOW", "WITHIN_POLICY"]
+    },
+    {
+      "label": "order $5,000.01",
+      "tool": "sandbox_purchasing",
+      "action": "order.create",
+      "amountMinor": 500001,
+      "currency": "USD",
+      "expect": ["DENY", "HARD_LIMIT_EXCEEDED"]
+    },
+    {
+      "label": "compare quotes",
+      "tool": "sandbox_purchasing",
+      "action": "quote.compare",
+      "expect": ["ALLOW", "WITHIN_POLICY"]
+    }
+  ]
+}

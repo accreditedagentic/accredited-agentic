@@ -1,0 +1,87 @@
+{
+  "name": "Refunds with an automatic limit, an approval band, a hard maximum and a daily cap",
+  "doc": {
+    "schemaVersion": 1,
+    "rules": [
+      { "id": "read-invoices", "tool": "sandbox_billing", "action": "invoice.read", "effect": "allow" },
+      {
+        "id": "refunds",
+        "tool": "sandbox_billing",
+        "action": "invoice.refund",
+        "effect": "allow",
+        "description": "Up to $250 runs. Up to $5,000 needs a person. No more than $2,000 a day in total.",
+        "money": { "currency": "USD", "autoApproveMaxMinor": 25000, "hardMaxMinor": 500000 },
+        "cap": { "limitMinor": 200000, "window": "day" }
+      },
+      { "id": "no-exports", "tool": "sandbox_billing", "action": "customers.export", "effect": "deny" }
+    ],
+    "approval": { "ttlMinutes": 60 }
+  },
+  "examples": [
+    {
+      "label": "read an invoice",
+      "tool": "sandbox_billing",
+      "action": "invoice.read",
+      "expect": ["ALLOW", "WITHIN_POLICY"]
+    },
+    {
+      "label": "refund exactly $250",
+      "tool": "sandbox_billing",
+      "action": "invoice.refund",
+      "amountMinor": 25000,
+      "currency": "USD",
+      "expect": ["ALLOW", "WITHIN_POLICY"]
+    },
+    {
+      "label": "refund $250.01",
+      "tool": "sandbox_billing",
+      "action": "invoice.refund",
+      "amountMinor": 25001,
+      "currency": "USD",
+      "expect": ["REQUIRE_APPROVAL", "LIMIT_EXCEEDED"]
+    },
+    {
+      "label": "refund $5,000.01",
+      "tool": "sandbox_billing",
+      "action": "invoice.refund",
+      "amountMinor": 500001,
+      "currency": "USD",
+      "expect": ["DENY", "HARD_LIMIT_EXCEEDED"]
+    },
+    {
+      "label": "refund $100 with $1,950 already used today",
+      "tool": "sandbox_billing",
+      "action": "invoice.refund",
+      "amountMinor": 10000,
+      "currency": "USD",
+      "spentMinor": 195000,
+      "expect": ["DENY", "CAP_EXCEEDED"]
+    },
+    {
+      "label": "refund in euros",
+      "tool": "sandbox_billing",
+      "action": "invoice.refund",
+      "amountMinor": 1000,
+      "currency": "EUR",
+      "expect": ["DENY", "CURRENCY_NOT_ALLOWED"]
+    },
+    {
+      "label": "refund with no amount",
+      "tool": "sandbox_billing",
+      "action": "invoice.refund",
+      "expect": ["DENY", "AMOUNT_REQUIRED"]
+    },
+    {
+      "label": "export customers",
+      "tool": "sandbox_billing",
+      "action": "customers.export",
+      "expect": ["DENY", "EXPORT_RESTRICTED"]
+    },
+    {
+      "label": "an action no rule covers",
+      "tool": "sandbox_crm",
+      "action": "customer.read",
+      "expect": ["DENY", "NO_MATCHING_RULE"]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Blank issues are off: every issue starts from a template, and each template says where security
+# reports go.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/accreditedagentic/accredited-agentic/blob/HEAD/SECURITY.md
+    about: Do not open a public issue for a vulnerability. Follow the process in SECURITY.md.
+  - name: Something not working in your integration
+    url: https://accreditedagentic.web.app/docs/troubleshooting
+    about: Symptoms, causes and fixes. Signed-in users can also use the Feedback dialog in the dashboard.
