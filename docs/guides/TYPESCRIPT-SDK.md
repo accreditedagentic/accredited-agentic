@@ -7,7 +7,7 @@ behaviour and compatibility. This page is the map; it does not repeat the refere
 
 | | |
 |---|---|
-| Package | `@aa/sdk` 0.2.0 (beta). Not published to npm; the published name is the owner's decision |
+| Package | `@accreditedagentic/sdk` 0.2.0 (beta). Not published to npm; the published name is the owner's decision |
 | Runtime | Node 20 or later. ES module and CommonJS. No dependencies |
 | Server API | v1 |
 | Changes | [packages/sdk-typescript/CHANGELOG.md](../../packages/sdk-typescript/CHANGELOG.md), [migration from 0.1.0](MIGRATION-0.1-TO-0.2.md) |
@@ -15,7 +15,7 @@ behaviour and compatibility. This page is the map; it does not repeat the refere
 ## The surface at a glance
 
 ```ts
-import { init, isExecuted, isUncertain, requireExecuted, isAccreditedError, AccreditedError } from '@aa/sdk'
+import { init, isExecuted, isUncertain, requireExecuted, isAccreditedError, AccreditedError } from '@accreditedagentic/sdk'
 
 const aa = init() // AA_API_KEY; AA_BASE_URL or the hosted service. Or: init({ baseUrl, apiKey })
 
@@ -36,7 +36,7 @@ await aa.waitForOutcome(state.id, { timeoutMs, pollMs })
 
 | Topic | In short | Full text |
 |---|---|---|
-| Installation | From the site (`npm install https://accreditedagentic.web.app/sdk/aa-sdk-0.2.0.tgz`). Not on npm | [Install](../../packages/sdk-typescript/README.md#install) |
+| Installation | `npm install @accreditedagentic/sdk` | [Install](../../packages/sdk-typescript/README.md#install) |
 | Configuration | `init()` reads `AA_API_KEY` and `AA_BASE_URL`; the address defaults to the hosted service. Options passed to `init` win | [Configuration](../../packages/sdk-typescript/README.md#configuration), [Environment](ENVIRONMENT.md#1-your-agent) |
 | Authentication | One agent key, sent as a bearer token. A `401` is category `authentication` and is not retried | [Authentication](AUTHENTICATION.md) |
 | API reference | `wrap`, `observe`, `flush`, `close`, `authorize`, `execute`, `getStatus`, `waitForOutcome`, `ActionState`, the outcome helpers | [API reference](../../packages/sdk-typescript/README.md#api-reference) |

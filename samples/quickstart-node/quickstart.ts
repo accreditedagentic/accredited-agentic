@@ -4,7 +4,7 @@
 //
 // Needs a sandbox agent key for an agent whose policy allows small refunds on `sandbox_billing`, holds
 // large ones and denies exports: the seeded "Collections" agent on the local stack is one.
-import { init, AccreditedError, type ActionState, type AuthorizeRequest } from '@aa/sdk'
+import { init, AccreditedError, type ActionState, type AuthorizeRequest } from '@accreditedagentic/sdk'
 
 const apiKey = process.env.AA_API_KEY
 if (!apiKey) {

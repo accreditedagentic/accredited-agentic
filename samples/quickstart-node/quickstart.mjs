@@ -5,7 +5,7 @@
 // Needs the local stack (`npm run dev` in the Accredited Agentic repository) and a sandbox agent key for
 // the seeded "Collections" agent: copy it from .runtime/sandbox.json, or issue one on the dashboard's
 // Developers page. Everything it touches is fictional sandbox data.
-import { init, AccreditedError } from '@aa/sdk'
+import { init, AccreditedError } from '@accreditedagentic/sdk'
 
 const apiKey = process.env.AA_API_KEY
 if (!apiKey) {

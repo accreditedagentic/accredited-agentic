@@ -23,14 +23,14 @@ and the root [CHANGELOG.md](../../CHANGELOG.md) for the platform.
 
 ### Install
 
-The tarball is now `aa-sdk-0.2.0.tgz` and contains a CommonJS build as well as the ES module:
+The tarball is now `accreditedagentic-sdk-0.2.0.tgz` and contains a CommonJS build as well as the ES module:
 
 ```bash
 npm run sdk:pack
-npm install /path/to/aa-sdk-0.2.0.tgz
+npm install /path/to/accreditedagentic-sdk-0.2.0.tgz
 ```
 
-`require('@aa/sdk')` now works on every supported Node version. If one program loads both builds, use
+`require('@accreditedagentic/sdk')` now works on every supported Node version. If one program loads both builds, use
 `isAccreditedError(e)` instead of `instanceof AccreditedError`: each build has its own class.
 
 ### Behaviour changes
@@ -49,7 +49,7 @@ npm install /path/to/aa-sdk-0.2.0.tgz
 ### Additions you can adopt
 
 ```ts
-import { init, isExecuted, isUncertain, requireExecuted, isAccreditedError, VERSION, API_VERSION } from '@aa/sdk'
+import { init, isExecuted, isUncertain, requireExecuted, isAccreditedError, VERSION, API_VERSION } from '@accreditedagentic/sdk'
 
 try {
   const state = await aa.authorize(request)

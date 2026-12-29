@@ -1,6 +1,6 @@
 # Accredited Agentic TypeScript SDK
 
-`@aa/sdk` 0.2.0 (beta). Reports what an AI agent does to Accredited Agentic and, on the enforced path,
+`@accreditedagentic/sdk` 0.2.0 (beta). Reports what an AI agent does to Accredited Agentic and, on the enforced path,
 asks the gateway before an action runs and lets the gateway run it.
 
 - No runtime dependencies. Uses the global `fetch`, `AbortController` and `crypto`.
@@ -13,16 +13,17 @@ The package is **not published to npm yet** (see [Publishing](#publishing)). Ins
 ## Install
 
 ```bash
-npm install https://accreditedagentic.web.app/sdk/aa-sdk-0.2.0.tgz
+npm install @accreditedagentic/sdk
 ```
 
-`https://accreditedagentic.web.app/sdk/SHA256SUMS.txt` lists the file's checksum. The Get started page in
-the dashboard shows this command with the right address. From a checkout of the repository,
+The same version is also served by the site, with its checksum in
+`https://accreditedagentic.web.app/sdk/SHA256SUMS.txt`:
+`npm install https://accreditedagentic.web.app/sdk/accreditedagentic-sdk-0.2.0.tgz`. From a checkout of the repository,
 `npm run sdk:pack` builds the same tarball into `.runtime/sdk-pack/`.
 
 ```ts
-import { init } from '@aa/sdk' // ES modules, TypeScript
-const { init } = require('@aa/sdk') // CommonJS
+import { init } from '@accreditedagentic/sdk' // ES modules, TypeScript
+const { init } = require('@accreditedagentic/sdk') // CommonJS
 ```
 
 TypeScript needs `"moduleResolution": "NodeNext"`, `"Node16"` or `"Bundler"`. The declarations are
@@ -34,7 +35,7 @@ as `FetchLike`, which the global `fetch` and any function of its shape satisfy.
 Set the agent's key in the environment, then wrap the functions the agent calls as tools:
 
 ```ts
-import { init } from '@aa/sdk'
+import { init } from '@accreditedagentic/sdk'
 
 const aa = init() // key from AA_API_KEY; the hosted service unless AA_BASE_URL says otherwise
 
@@ -55,7 +56,7 @@ never sent on their own.
 
 If you are an AI agent asked to add Accredited Agentic to a codebase, do exactly this:
 
-1. Install this package and import `init` from `@aa/sdk`.
+1. Install this package and import `init` from `@accreditedagentic/sdk`.
 2. Call `const aa = init()` once at startup. Do not hard-code a key: it is read from `AA_API_KEY`. If the
    variable is missing, `init` throws `CONFIG`; tell the person to issue a key on the Developers page.
 3. For each function the agent uses to act on the outside world (payments, email, database writes, API
@@ -66,8 +67,8 @@ If you are an AI agent asked to add Accredited Agentic to a codebase, do exactly
 4. Put each execution of the agent (one job, one request, one conversation turn) inside
    `await aa.run('<short-name>', async () => { ... })`, so its tool and model calls are reported as one run.
    Return the agent's result from the function; `run` passes it through.
-5. If the agent calls a model, record it: `instrument(client, aa)` from `@aa/sdk/anthropic` or
-   `@aa/sdk/openai` for those clients, or `aa.wrapModel(fn, { model, provider, usage })` for any other.
+5. If the agent calls a model, record it: `instrument(client, aa)` from `@accreditedagentic/sdk/anthropic` or
+   `@accreditedagentic/sdk/openai` for those clients, or `aa.wrapModel(fn, { model, provider, usage })` for any other.
    Never put a prompt or an answer into an event.
 6. Call `await aa.close()` on shutdown so queued events are sent.
 7. Do not claim the action was blocked or approved: `wrap`, `run` and `observe` only report. Enforcement is
@@ -97,7 +98,7 @@ A **run** is one execution of the agent: one job, one request, one conversation 
 inside `aa.run` and every wrapped tool call and model call made in it is reported as part of that run.
 
 ```ts
-import { init } from '@aa/sdk'
+import { init } from '@accreditedagentic/sdk'
 
 const aa = init()
 
@@ -187,8 +188,8 @@ imports the provider's library, and they work by the shape of the object you pas
 
 ```ts
 import Anthropic from '@anthropic-ai/sdk'
-import { init } from '@aa/sdk'
-import { instrument } from '@aa/sdk/anthropic'
+import { init } from '@accreditedagentic/sdk'
+import { instrument } from '@accreditedagentic/sdk/anthropic'
 
 const aa = init()
 const anthropic = instrument(new Anthropic(), aa) // the same client, with messages.create recorded
@@ -196,12 +197,12 @@ const anthropic = instrument(new Anthropic(), aa) // the same client, with messa
 
 ```ts
 import OpenAI from 'openai'
-import { instrument } from '@aa/sdk/openai'
+import { instrument } from '@accreditedagentic/sdk/openai'
 
 const openai = instrument(new OpenAI(), aa) // chat.completions.create and responses.create
 ```
 
-| | `@aa/sdk/anthropic` | `@aa/sdk/openai` |
+| | `@accreditedagentic/sdk/anthropic` | `@accreditedagentic/sdk/openai` |
 |---|---|---|
 | Patched | `client.messages.create` | `client.chat.completions.create` and `client.responses.create`, whichever exist |
 | `model` | The `model` of the request | The `model` of the request |
@@ -283,7 +284,7 @@ one deliberate exception is `RunLimitExceeded`.
 ## Quick start
 
 ```ts
-import { init, isUncertain } from '@aa/sdk'
+import { init, isUncertain } from '@accreditedagentic/sdk'
 
 const aa = init({ baseUrl: 'http://127.0.0.1:8791', apiKey: process.env.AA_API_KEY! })
 
@@ -476,7 +477,7 @@ Policy denial and suspension are **answers**, not transport errors: `authorize` 
 exceptions only if you call `requireExecuted`. A revoked key is different: it is a 401, `authentication`.
 
 ```ts
-import { isAccreditedError, requireExecuted } from '@aa/sdk'
+import { isAccreditedError, requireExecuted } from '@accreditedagentic/sdk'
 
 try {
   const state = await aa.authorize(request)
@@ -562,8 +563,8 @@ CommonJS build: each has its own class.
 | 0.2.x | v1 | 20, 22 (tested); later versions expected to work | ESM and CommonJS |
 
 `run` carries its context across `await` on Node 20.16 or later and 22.3 or later (see
-[Runs, model calls and adapters](#runs-model-calls-and-adapters)). Entry points: `@aa/sdk`, `@aa/sdk/anthropic`,
-`@aa/sdk/openai`.
+[Runs, model calls and adapters](#runs-model-calls-and-adapters)). Entry points: `@accreditedagentic/sdk`, `@accreditedagentic/sdk/anthropic`,
+`@accreditedagentic/sdk/openai`.
 
 Browsers: the code runs where `fetch` and `crypto.randomUUID` exist, but an API key in a web page is
 readable by anyone who opens it, and the gateway must allow the page's origin. Server-side use is intended.
@@ -581,10 +582,6 @@ the tarball does not contain. The pack script stages a manifest that points at `
 
 ## Publishing
 
-Not done, and not possible by accident: the manifest is `"private": true`, which makes `npm publish`
-refuse. The licence is Apache-2.0 (see `LICENSE`). Before publishing, the owner needs to decide:
-
-1. **The name.** `@aa/sdk` needs the `aa` scope on npm, which this project does not control. To build under
-   another name without changing the workspace: `AA_SDK_NPM_NAME=@your-scope/sdk npm run sdk:pack`. To change
-   it for good, edit `name` in `packages/sdk-typescript/package.json` and the imports that use it.
-2. Then remove `"private": true` and publish the tarball that `npm run sdk:pack` produced.
+The package is published as `@accreditedagentic/sdk`. The workspace manifest is `"private": true`, so
+`npm publish` in this folder refuses. A release is the tarball from `npm run sdk:pack -- --publishable`,
+given to `npm publish <tarball> --access public`.

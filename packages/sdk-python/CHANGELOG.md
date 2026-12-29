@@ -119,7 +119,7 @@ First distributable beta. Targets server API v1.
 
 - Version 0.2.0, Python version classifiers, `license = "LicenseRef-Proprietary"` with a `LICENSE` notice,
   wheel and source archive built with `python -m build`. The build needs setuptools 77 or later.
-- The `Private :: Do Not Upload` classifier is kept as the publish gate.
+- The `Private :: Do Not Upload` classifier, kept as a publish gate before release, is removed.
 
 ## 0.1.0
 

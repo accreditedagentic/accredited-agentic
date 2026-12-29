@@ -17,7 +17,7 @@ if (!source.includes(`export const VERSION = '${manifest.version}'`))
   throw new Error(`src/index.ts VERSION does not match package.json (${manifest.version}).`)
 
 // The core and the optional provider adapters. Each adapter is bundled on its own and imports nothing
-// from the core, so `@aa/sdk/anthropic` does not load a second copy of it.
+// from the core, so `@accreditedagentic/sdk/anthropic` does not load a second copy of it.
 const entries = ['index', 'anthropic', 'openai']
 
 rmSync(dist, { recursive: true, force: true })

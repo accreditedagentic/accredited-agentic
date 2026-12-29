@@ -7,12 +7,12 @@ Every API error has a `correlationId`: quote it when asking for help.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `npm install @aa/sdk` fails with 404 | The package is not published | Install the tarball: `npm run sdk:pack` in the repository, then `npm install /path/to/aa-sdk-0.2.0.tgz` |
+| `npm install @accreditedagentic/sdk` fails with 404 | A private registry or mirror is configured that does not carry it | `npm install @accreditedagentic/sdk --registry https://registry.npmjs.org`, or install the tarball the site serves: `npm install https://accreditedagentic.web.app/sdk/accreditedagentic-sdk-0.2.0.tgz` |
 | `pip install accredited-agentic` finds nothing | Not published | Build the wheel (`python3 -m build packages/sdk-python`) and install the `.whl` file |
-| `Cannot find module '…/packages/sdk-typescript/src/index.ts'`, or `Unknown file extension ".ts"` | Running a sample inside the repository, where `@aa/sdk` resolves to TypeScript source | Run it from a project that installed the tarball. See [samples/README.md](../../samples/README.md) |
+| `Cannot find module '…/packages/sdk-typescript/src/index.ts'`, or `Unknown file extension ".ts"` | Running a sample inside the repository, where `@accreditedagentic/sdk` resolves to TypeScript source | Run it from a project that installed the tarball. See [samples/README.md](../../samples/README.md) |
 | `npm pack` produced a tarball that does not import | Inside the workspace the manifest points at `./src` | Use `npm run sdk:pack` |
 | TypeScript: `Cannot find name 'fetch'` | No DOM lib and no Node types | Add `@types/node`, or `"lib": ["DOM"]` |
-| TypeScript: cannot find the declarations for `@aa/sdk` | `moduleResolution` is `node` (the old one) | Use `NodeNext`, `Node16` or `Bundler` |
+| TypeScript: cannot find the declarations for `@accreditedagentic/sdk` | `moduleResolution` is `node` (the old one) | Use `NodeNext`, `Node16` or `Bundler` |
 | `python -m build` fails on `license` | setuptools older than 77 | `python3 -m pip install --upgrade build setuptools` |
 | `npm install` of the tarball warns `EBADENGINE`, or `fetch is not defined` at run time | Node older than 20 | Use Node 20 or later |
 | `pip install` of the wheel says it requires a different Python | Python older than 3.9 | Use Python 3.9 or later |

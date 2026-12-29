@@ -1,9 +1,18 @@
 {
-  "name": "@aa/sdk",
+  "name": "@accreditedagentic/sdk",
   "description": "Accredited Agentic TypeScript SDK: report what an AI agent does, and authorize and run its actions through the Accredited Agentic gateway.",
   "private": true,
   "version": "0.2.0",
   "license": "Apache-2.0",
+  "homepage": "https://accreditedagentic.web.app/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/accreditedagentic/accredited-agentic.git",
+    "directory": "packages/sdk-typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/accreditedagentic/accredited-agentic/issues"
+  },
   "keywords": [
     "accredited-agentic",
     "ai-agents",

@@ -1,6 +1,6 @@
 # Known limitations
 
-What Accredited Agentic 0.2.0 (free developer alpha; the SDK packages are unpublished) does not do, has not been shown to do, or does only in a
+What Accredited Agentic 0.2.0 (free developer alpha) does not do, has not been shown to do, or does only in a
 narrow form. Consolidated from SDK-TEST-REPORT.md ("Not implemented", "Not run",
 "Remaining risks"), PROGRESS.md ("Known limitations", "Not verified") and
 docs/THREAT-MODEL.md ("Not covered"). Where those documents and this one disagree,
@@ -49,8 +49,8 @@ check the code; then fix whichever is wrong.
 - **Real tool connectors.** Only sandbox tools exist (`sandbox_billing`, `sandbox_email`, `sandbox_crm`,
   `sandbox_purchasing`), served by a bundled tool server with fictional data. No connector to a real
   product is built, and an organization cannot point the gateway at its own URL.
-- **Published packages.** The SDKs are not on npm or PyPI. They are installed from a tarball and a wheel
-  that the site serves under `/sdk/` (once deployed), or that are built in this repository.
+- **Published packages.** The TypeScript SDK is on npm as `@accreditedagentic/sdk`. The Python SDK is not on
+  PyPI yet: it is installed from the wheel the site serves under `/sdk/`.
 - **Agent registration from the SDK.** A person registers an agent, publishes its policy and issues its
   key, in the dashboard or through the member API.
 - **An MCP helper in the SDK.** Agents use a standard MCP client against the gateway.

@@ -68,7 +68,7 @@ const openaiClient = (answer: (params: any) => unknown) => ({
   responses: new Messages(answer),
 })
 
-describe('@aa/sdk/anthropic', () => {
+describe('@accreditedagentic/sdk/anthropic', () => {
   it('records a message with the tokens the answer reports and returns the client’s own promise', async () => {
     const { aa, sent, bodies } = make()
     const client = anthropicClient(() => ({
@@ -177,7 +177,7 @@ describe('@aa/sdk/anthropic', () => {
   })
 })
 
-describe('@aa/sdk/openai', () => {
+describe('@accreditedagentic/sdk/openai', () => {
   it('reads the usage of a chat completion', async () => {
     const { aa, sent } = make()
     const client = openaiClient(() => ({

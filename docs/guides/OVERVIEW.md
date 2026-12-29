@@ -82,8 +82,8 @@ The two modes are different, and the difference is the most important thing to u
 - It is not an independent audit and its log is not tamper-proof. Someone with direct database access as
   the project owner could change records.
 - It has no service-level commitment. The alpha may change, lose data or end.
-- The SDK packages are not on npm or PyPI. They are installed from a tarball or wheel built from the
-  repository.
+- The Python SDK is not on PyPI; it is installed from the wheel the site serves. The TypeScript SDK is on
+  npm.
 
 The complete list is [Known limitations](../../KNOWN-LIMITATIONS.md). What is protected and what evidence
 exists for it is in [Trust](../TRUST.md).

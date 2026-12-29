@@ -1,8 +1,8 @@
 // Adapter for the Anthropic client (`@anthropic-ai/sdk`). Optional: nothing here imports that library.
 //
 //   import Anthropic from '@anthropic-ai/sdk'
-//   import { init } from '@aa/sdk'
-//   import { instrument } from '@aa/sdk/anthropic'
+//   import { init } from '@accreditedagentic/sdk'
+//   import { instrument } from '@accreditedagentic/sdk/anthropic'
 //
 //   const aa = init()
 //   const anthropic = instrument(new Anthropic(), aa)

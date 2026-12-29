@@ -12,7 +12,7 @@ Two small agents and a set of policy examples. They use the SDK as an installed 
 
 ```bash
 npm install
-npm install --no-save https://accreditedagentic.web.app/sdk/aa-sdk-0.2.0.tgz
+npm install --no-save @accreditedagentic/sdk
 
 python3 -m venv .venv
 .venv/bin/pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl

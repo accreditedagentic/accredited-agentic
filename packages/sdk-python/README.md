@@ -15,11 +15,13 @@ The package is **not published to PyPI yet** (see [Publishing](#publishing)). In
 ## Install
 
 ```bash
-python -m pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl
+python -m pip install accredited-agentic
 ```
 
-`https://accreditedagentic.web.app/sdk/SHA256SUMS.txt` lists the file's checksum. The Get started page in
-the dashboard shows this command with the right address. From a checkout of the repository,
+The same version is also served by the site, with its checksum in
+`https://accreditedagentic.web.app/sdk/SHA256SUMS.txt`:
+`python -m pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl`.
+From a checkout of the repository,
 `python -m build packages/sdk-python` builds the same wheel into `packages/sdk-python/dist`.
 
 For work on the SDK itself: `pip install -e "packages/sdk-python[dev]"`.
@@ -638,10 +640,5 @@ and twine are development tools only; the SDK itself imports nothing outside the
 
 ## Publishing
 
-Not done, and not possible by accident: the classifier `Private :: Do Not Upload` in `pyproject.toml` makes
-PyPI refuse the upload. The licence is Apache-2.0 (see `LICENSE`). Before publishing, the owner needs to
-decide:
-
-1. **The name.** `accredited-agentic` on PyPI: check that it is free and register it.
-2. Then delete the one line `"Private :: Do Not Upload",` from `pyproject.toml`, run `python -m build` and
-   `twine check dist/*`, and upload.
+The package is published as `accredited-agentic`. A release is `python -m build`, `twine check dist/*`, then
+`twine upload dist/*`.

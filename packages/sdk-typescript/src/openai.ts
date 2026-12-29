@@ -1,8 +1,8 @@
 // Adapter for the OpenAI client (`openai`). Optional: nothing here imports that library.
 //
 //   import OpenAI from 'openai'
-//   import { init } from '@aa/sdk'
-//   import { instrument } from '@aa/sdk/openai'
+//   import { init } from '@accreditedagentic/sdk'
+//   import { instrument } from '@accreditedagentic/sdk/openai'
 //
 //   const aa = init()
 //   const openai = instrument(new OpenAI(), aa)

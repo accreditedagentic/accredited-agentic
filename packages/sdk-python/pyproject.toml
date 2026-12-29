@@ -15,9 +15,6 @@ authors = [{ name = "Accredited Agentic" }]
 keywords = ["accredited-agentic", "ai-agents", "agent-governance", "policy", "authorization", "audit", "sdk"]
 dependencies = []
 classifiers = [
-  # PUBLISH GATE. PyPI refuses any upload that carries a "Private ::" classifier. Remove this one line,
-  # and only this line, when the owner has authorized publication (see "Publishing" in README.md).
-  "Private :: Do Not Upload",
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Operating System :: OS Independent",
@@ -32,6 +29,12 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
+
+[project.urls]
+Homepage = "https://accreditedagentic.web.app/docs"
+Repository = "https://github.com/accreditedagentic/accredited-agentic"
+Issues = "https://github.com/accreditedagentic/accredited-agentic/issues"
+Changelog = "https://github.com/accreditedagentic/accredited-agentic/blob/main/packages/sdk-python/CHANGELOG.md"
 
 # Development only. The SDK itself has no dependencies.
 [project.optional-dependencies]

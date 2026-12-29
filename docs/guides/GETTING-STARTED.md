@@ -19,8 +19,8 @@ This is a free developer alpha. Use test data only. Read
 | MCP gateway (`AA_GATEWAY_URL`) | `https://accreditedagentic.web.app/mcp` | `http://127.0.0.1:8792/mcp` |
 | Needs | Node 20+ or Python 3.9+, and an account | Node 20.19+, Java 17+ (emulators; run here with 21), Python 3.9+ for the Python SDK |
 
-The SDKs are **not published to npm or PyPI yet**. You install from a tarball or wheel built in this
-repository ([Install the SDK](#2-install-the-sdk)). If you were sent the files, skip the build commands.
+The TypeScript SDK is on npm. The Python SDK is not on PyPI yet and installs from the site
+([Install the SDK](#2-install-the-sdk)).
 
 ## The five-minute path
 
@@ -49,7 +49,7 @@ export AA_API_KEY=aa_sbx_…        # the key you copied; keep it out of source 
 ```bash
 mkdir ~/my-agent && cd ~/my-agent
 npm init -y && npm pkg set type=module
-npm install https://accreditedagentic.web.app/sdk/aa-sdk-0.2.0.tgz
+npm install @accreditedagentic/sdk
 ```
 
 **Python** (3.9 or later)
@@ -59,9 +59,9 @@ python3 -m venv .venv
 .venv/bin/pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl
 ```
 
-Neither SDK has dependencies. The packages are not on npm or PyPI yet, so they install from the site: the
-Get started page shows these commands with the right address, and `/sdk/SHA256SUMS.txt` lists each file's
-checksum. From a checkout of the repository, `npm run sdk:site` builds the same two files.
+Neither SDK has dependencies. The Python package is not on PyPI yet, so it installs from the site. The site
+also serves the TypeScript tarball (`/sdk/accreditedagentic-sdk-0.2.0.tgz`), and `/sdk/SHA256SUMS.txt` lists
+each file's checksum. From a checkout of the repository, `npm run sdk:site` builds the same two files.
 
 ### 3. Run the snippet
 
@@ -70,7 +70,7 @@ checksum. From a checkout of the repository, `npm run sdk:site` builds the same 
 
 ```js
 // agent.mjs
-import { init } from '@aa/sdk'
+import { init } from '@accreditedagentic/sdk'
 
 const aa = init() // AA_API_KEY; optional AA_BASE_URL
 
@@ -223,7 +223,7 @@ As in [Install the SDK](#2-install-the-sdk) above: a tarball for Node, a wheel f
 
 ```js
 // agent.mjs
-import { init } from '@aa/sdk'
+import { init } from '@accreditedagentic/sdk'
 const aa = init() // reads AA_API_KEY and AA_BASE_URL
 ```
 

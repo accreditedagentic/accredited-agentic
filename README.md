@@ -11,21 +11,21 @@ service can change or lose data. Read [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.m
 
 1. Create a free account at <https://accreditedagentic.web.app> and follow **Get started**: it registers
    an agent and shows its key once.
-2. Install the SDK. The packages are not on npm or PyPI yet, so they install from the site:
+2. Install the SDK. TypeScript is on npm; Python is not on PyPI yet, so it installs from the site:
 
    ```bash
-   npm install https://accreditedagentic.web.app/sdk/aa-sdk-0.2.0.tgz
+   npm install @accreditedagentic/sdk
    ```
 
    ```bash
    python3 -m pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl
    ```
 
-   Checksums: <https://accreditedagentic.web.app/sdk/SHA256SUMS.txt>.
+   Checksum of the wheel: <https://accreditedagentic.web.app/sdk/SHA256SUMS.txt>.
 3. Put the key in `AA_API_KEY` and wrap the functions your agent calls as tools:
 
    ```ts
-   import { init } from '@aa/sdk'
+   import { init } from '@accreditedagentic/sdk'
 
    const aa = init() // key from AA_API_KEY
 
@@ -54,7 +54,7 @@ and cannot be prevented is set out in [docs/TRUST.md](docs/TRUST.md).
 
 | Path | Contents |
 |---|---|
-| [packages/sdk-typescript](packages/sdk-typescript) | `@aa/sdk` 0.2.0: source, tests, README with the full reference. Node 20 or later, no dependencies |
+| [packages/sdk-typescript](packages/sdk-typescript) | `@accreditedagentic/sdk` 0.2.0: source, tests, README with the full reference. Node 20 or later, no dependencies |
 | [packages/sdk-python](packages/sdk-python) | `accredited-agentic` 0.2.0: source, tests, README. Python 3.9 or later, no dependencies |
 | [samples](samples) | Two quickstart agents and four policy documents with expected answers |
 | [docs/guides](docs/guides/README.md) | The guides, also published at <https://accreditedagentic.web.app/docs> |

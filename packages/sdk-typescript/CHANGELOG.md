@@ -7,6 +7,9 @@ the version is below 1.0 a minor release may change behaviour, and this file say
 
 First distributable beta. Targets server API v1.
 
+The package is named `@accreditedagentic/sdk`. Before publication it was built as `@aa/sdk`; an install
+from an earlier tarball needs its import paths changed to the new name.
+
 ### Added
 
 - `init()` works without arguments: `apiKey` defaults to the `AA_API_KEY` environment variable and `baseUrl`
@@ -23,7 +26,7 @@ First distributable beta. Targets server API v1.
 - `allowInsecureHttp` option.
 - `VERSION` and `API_VERSION` exports. Outside browsers, requests carry
   `User-Agent: accredited-agentic-sdk-typescript/<version>`.
-- A CommonJS build (`require('@aa/sdk')`) next to the ES module, each with type declarations.
+- A CommonJS build (`require('@accreditedagentic/sdk')`) next to the ES module, each with type declarations.
 - `flush()` counts events the server rejected in `dropped`.
 - `FetchLike`, `FetchRequest` and `FetchResponse` types. `InitOptions.fetch` is typed as `FetchLike`
   instead of `typeof fetch`, so the declarations no longer need the `DOM` lib or `@types/node`. The global
@@ -41,7 +44,7 @@ First distributable beta. Targets server API v1.
   durationMs, costMicros, name, attempt, error })` records one `model.completed` or `model.failed`.
   `client.wrapModel(fn, { model, provider, usage })` does it for every call of a function.
 - **Provider adapters**, as subpath exports without new dependencies: `instrument(client, aa)` from
-  `@aa/sdk/anthropic` (`messages.create`) and from `@aa/sdk/openai` (`chat.completions.create`,
+  `@accreditedagentic/sdk/anthropic` (`messages.create`) and from `@accreditedagentic/sdk/openai` (`chat.completions.create`,
   `responses.create`). A streamed answer is handed on untouched and recorded without token counts.
 - `classifyError(error, context?)` and the `ErrorKind` type: `resource_limit`, `permission`,
   `infrastructure`, `invalid_response`, `model`, `tool`, `application`. It never reads the error's message.
