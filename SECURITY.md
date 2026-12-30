@@ -1,7 +1,7 @@
 # Security policy
 
 How to report a vulnerability in Accredited Agentic: the hosted service at
-`https://accreditedagentic.web.app` and the SDKs in this repository.
+`https://accreditedagentic.com` and the SDKs in this repository.
 
 ## Status of the project
 

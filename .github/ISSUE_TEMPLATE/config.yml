@@ -6,5 +6,5 @@ contact_links:
     url: https://github.com/accreditedagentic/accredited-agentic/blob/HEAD/SECURITY.md
     about: Do not open a public issue for a vulnerability. Follow the process in SECURITY.md.
   - name: Something not working in your integration
-    url: https://accreditedagentic.web.app/docs/troubleshooting
+    url: https://accreditedagentic.com/docs/troubleshooting
     about: Symptoms, causes and fixes. Signed-in users can also use the Feedback dialog in the dashboard.

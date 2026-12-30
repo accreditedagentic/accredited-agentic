@@ -43,7 +43,7 @@ on the wire and in TypeScript.
 
 | Topic | In short | Full text |
 |---|---|---|
-| Installation | From the site (`pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl`). Not on PyPI | [Install](../../packages/sdk-python/README.md#install) |
+| Installation | From the site (`pip install https://accreditedagentic.com/sdk/accredited_agentic-0.2.0-py3-none-any.whl`). Not on PyPI | [Install](../../packages/sdk-python/README.md#install) |
 | Configuration | `init()` reads `AA_API_KEY` and `AA_BASE_URL`; the address defaults to the hosted service. Arguments passed to `init` win | [Configuration](../../packages/sdk-python/README.md#configuration), [Environment](ENVIRONMENT.md#1-your-agent) |
 | Authentication | One agent key, sent as a bearer token. A `401` is category `authentication` and is not retried | [Authentication](AUTHENTICATION.md) |
 | API reference | `wrap`, `observe`, `flush`, `close`, `authorize`, `execute`, `get_status`, `wait_for_outcome`, `ActionState`, `FlushResult` | [API reference](../../packages/sdk-python/README.md#api-reference) |

@@ -30,7 +30,7 @@ body:
     attributes:
       label: Where did it happen?
       options:
-        - Hosted alpha (accreditedagentic.web.app)
+        - Hosted alpha (accreditedagentic.com)
         - Local stack (npm run dev)
         - Both
         - Not applicable

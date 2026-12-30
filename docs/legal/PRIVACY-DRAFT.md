@@ -5,7 +5,7 @@
 > binding notice. Every `[TO BE DECIDED BY FOUNDER]` is an open decision.
 
 This notice would cover the free developer alpha of Accredited Agentic at
-`https://accreditedagentic.web.app`.
+`https://accreditedagentic.com`.
 
 **Who is responsible for your data:** [TO BE DECIDED BY FOUNDER: legal entity]  
 **Address:** [TO BE DECIDED BY FOUNDER: business address]  

@@ -164,8 +164,9 @@ check the code; then fix whichever is wrong.
 - Plan prices and limits are launch assumptions.
 - The public "verification record" for an agent states only that it was self-registered. Registration
   proves nothing about the agent and no seal is issued.
-- The hosted alpha is at `https://accreditedagentic.web.app`, a Firebase Hosting address; there is no
-  custom domain. The SDKs use it when `AA_BASE_URL` is not set.
+- The hosted alpha is at `https://accreditedagentic.com`. The 0.2.0 SDKs default to
+  `https://accreditedagentic.web.app`, the Firebase Hosting address of the same service, when `AA_BASE_URL`
+  is not set.
 - The SDKs, the command-line tool, the samples and the guides are licensed under Apache-2.0 and published at
   `https://github.com/accreditedagentic/accredited-agentic`. The platform itself (API, gateway, dashboard,
   rules) is not open source.

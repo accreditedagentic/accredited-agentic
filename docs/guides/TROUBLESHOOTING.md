@@ -7,7 +7,7 @@ Every API error has a `correlationId`: quote it when asking for help.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `npm install @accreditedagentic/sdk` fails with 404 | A private registry or mirror is configured that does not carry it | `npm install @accreditedagentic/sdk --registry https://registry.npmjs.org`, or install the tarball the site serves: `npm install https://accreditedagentic.web.app/sdk/accreditedagentic-sdk-0.2.0.tgz` |
+| `npm install @accreditedagentic/sdk` fails with 404 | A private registry or mirror is configured that does not carry it | `npm install @accreditedagentic/sdk --registry https://registry.npmjs.org`, or install the tarball the site serves: `npm install https://accreditedagentic.com/sdk/accreditedagentic-sdk-0.2.0.tgz` |
 | `pip install accredited-agentic` finds nothing | Not published | Build the wheel (`python3 -m build packages/sdk-python`) and install the `.whl` file |
 | `Cannot find module '…/packages/sdk-typescript/src/index.ts'`, or `Unknown file extension ".ts"` | Running a sample inside the repository, where `@accreditedagentic/sdk` resolves to TypeScript source | Run it from a project that installed the tarball. See [samples/README.md](../../samples/README.md) |
 | `npm pack` produced a tarball that does not import | Inside the workspace the manifest points at `./src` | Use `npm run sdk:pack` |
@@ -48,7 +48,7 @@ Every API error has a `correlationId`: quote it when asking for help.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `NETWORK` (status 0) | Nothing answered at `baseUrl`: the address is wrong, the local stack is stopped, or the machine has no route out (offline, DNS, a firewall or a proxy the SDK is not using) | Local: is the stack running, and is it the right port (8791 for the API, not 5183 or 8792)? Hosted: can the machine reach `https://accreditedagentic.web.app/api/v1/health`? The Python SDK ignores proxy variables unless `trust_env=True`; Node's `fetch` uses a proxy only if the process opts in |
+| `NETWORK` (status 0) | Nothing answered at `baseUrl`: the address is wrong, the local stack is stopped, or the machine has no route out (offline, DNS, a firewall or a proxy the SDK is not using) | Local: is the stack running, and is it the right port (8791 for the API, not 5183 or 8792)? Hosted: can the machine reach `https://accreditedagentic.com/api/v1/health`? The Python SDK ignores proxy variables unless `trust_env=True`; Node's `fetch` uses a proxy only if the process opts in |
 | `TIMEOUT` | No answer within `timeoutMs` (10 s) | The service is slow or unreachable. The SDK retried already (3 times by default). Queued events stay queued for the next flush; an enforced call throws and nothing runs |
 | `INVALID_RESPONSE` | Something other than the API answered with 2xx | `baseUrl` points at the dashboard, a proxy or a login page |
 | `REDIRECT` | The address redirects | Use the final `https://` address |
@@ -146,7 +146,7 @@ More: [MCP gateway integration](MCP-GATEWAY.md).
 |---|---|---|
 | `AA_API_KEY` set in one terminal, the agent started in another | `CONFIG` | Export it in the shell (or the service definition) that starts the agent |
 | A local key with `AA_BASE_URL` unset, or a hosted key with it set to `127.0.0.1` | `401`, "Unknown API key" | Key and address must come from the same deployment |
-| `AA_BASE_URL` set to the dashboard path, the MCP address or a local port other than 8791 | `NOT_FOUND`, `INVALID_RESPONSE` or `NETWORK` | The origin only: `https://accreditedagentic.web.app` or `http://127.0.0.1:8791` |
+| `AA_BASE_URL` set to the dashboard path, the MCP address or a local port other than 8791 | `NOT_FOUND`, `INVALID_RESPONSE` or `NETWORK` | The origin only: `https://accreditedagentic.com` or `http://127.0.0.1:8791` |
 | `http://` to a host that is not this machine | `CONFIG` | `https://`, or `allowInsecureHttp` on a private network you trust |
 | The key in source, a `VITE_` variable or a browser bundle | Anyone who can read it can act as the agent | Environment or a secret manager, on a server |
 | Expecting `wrap` or `observe` to block something | Nothing is blocked | Enforcement is `authorize` then `execute`, for tools connected to the gateway |

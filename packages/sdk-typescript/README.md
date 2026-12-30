@@ -17,8 +17,8 @@ npm install @accreditedagentic/sdk
 ```
 
 The same version is also served by the site, with its checksum in
-`https://accreditedagentic.web.app/sdk/SHA256SUMS.txt`:
-`npm install https://accreditedagentic.web.app/sdk/accreditedagentic-sdk-0.2.0.tgz`. From a checkout of the repository,
+`https://accreditedagentic.com/sdk/SHA256SUMS.txt`:
+`npm install https://accreditedagentic.com/sdk/accreditedagentic-sdk-0.2.0.tgz`. From a checkout of the repository,
 `npm run sdk:pack` builds the same tarball into `.runtime/sdk-pack/`.
 
 ```ts

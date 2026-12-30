@@ -31,7 +31,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://accreditedagentic.web.app/docs"
+Homepage = "https://accreditedagentic.com/docs"
 Repository = "https://github.com/accreditedagentic/accredited-agentic"
 Issues = "https://github.com/accreditedagentic/accredited-agentic/issues"
 Changelog = "https://github.com/accreditedagentic/accredited-agentic/blob/main/packages/sdk-python/CHANGELOG.md"

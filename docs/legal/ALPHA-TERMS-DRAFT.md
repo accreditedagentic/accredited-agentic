@@ -5,7 +5,7 @@
 > `[TO BE DECIDED BY FOUNDER]` is an open decision.
 
 These terms would cover the free developer alpha of Accredited Agentic: the hosted service at
-`https://accreditedagentic.web.app`, the SDKs and the documentation.
+`https://accreditedagentic.com`, the SDKs and the documentation.
 
 **Provider:** [TO BE DECIDED BY FOUNDER: legal entity]  
 **Address:** [TO BE DECIDED BY FOUNDER: business address]  

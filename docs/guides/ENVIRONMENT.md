@@ -13,7 +13,7 @@ The SDKs read two environment variables, and only when the matching `init` optio
 | Variable | Value |
 |---|---|
 | `AA_API_KEY` | An agent key: `aa_sbx_…` (sandbox) or `aa_live_…` (live). Shown once when issued. Read when `apiKey` / `api_key` is not passed |
-| `AA_BASE_URL` | The API address, with or without a trailing `/api/v1`. Read when `baseUrl` / `base_url` is not passed. Unset, the SDK uses the hosted service, `https://accreditedagentic.web.app`. Local stack: `http://127.0.0.1:8791` |
+| `AA_BASE_URL` | The API address, with or without a trailing `/api/v1`. Read when `baseUrl` / `base_url` is not passed. Unset, the SDK uses the hosted service at `https://accreditedagentic.web.app`, which is the same service as `https://accreditedagentic.com`. Local stack: `http://127.0.0.1:8791` |
 
 ```js
 const aa = init() // AA_API_KEY, and AA_BASE_URL or the hosted service
@@ -26,7 +26,7 @@ nothing.
 
 The SDKs read nothing else from the environment. `AA_GATEWAY_URL` is a convention of the samples and this
 documentation for MCP clients, which do not use the SDK: local stack `http://127.0.0.1:8792/mcp`, hosted
-`https://accreditedagentic.web.app/mcp`. The Python SDK ignores proxy variables unless `trust_env=True`.
+`https://accreditedagentic.com/mcp`. The Python SDK ignores proxy variables unless `trust_env=True`.
 
 Keep the key in a secret manager or the process environment, never in source control. The SDKs refuse a
 plain `http://` address for anything but your own machine; see the package READMEs

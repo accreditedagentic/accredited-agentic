@@ -9,7 +9,7 @@ There is no MCP helper in the Accredited Agentic SDK and none is needed: the gat
 | | Address |
 |---|---|
 | Local stack | `http://127.0.0.1:8792/mcp` |
-| Hosted alpha | `https://accreditedagentic.web.app/mcp` |
+| Hosted alpha | `https://accreditedagentic.com/mcp` |
 
 Authentication: `Authorization: Bearer <agent key>`. A developer key or a person's token is refused.
 

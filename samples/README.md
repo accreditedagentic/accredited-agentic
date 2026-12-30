@@ -15,7 +15,7 @@ npm install
 npm install --no-save @accreditedagentic/sdk
 
 python3 -m venv .venv
-.venv/bin/pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl
+.venv/bin/pip install https://accreditedagentic.com/sdk/accredited_agentic-0.2.0-py3-none-any.whl
 ```
 
 ## Run
@@ -25,7 +25,7 @@ you registered in the dashboard, connected to `sandbox_billing` with the starter
 ([Getting started](../docs/guides/GETTING-STARTED.md)):
 
 ```bash
-export AA_BASE_URL=https://accreditedagentic.web.app
+export AA_BASE_URL=https://accreditedagentic.com
 export AA_API_KEY=aa_sbx_…
 node quickstart-node/quickstart.mjs
 .venv/bin/python quickstart-python/quickstart.py

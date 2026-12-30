@@ -14,9 +14,9 @@ This is a free developer alpha. Use test data only. Read
 | | Hosted alpha | Local |
 |---|---|---|
 | What runs | The hosted service | The whole stack on your machine, on the Firebase emulators |
-| Dashboard (`AA_APP_URL`) | `https://accreditedagentic.web.app` | `http://127.0.0.1:5183` |
-| API (`AA_BASE_URL`) | `https://accreditedagentic.web.app` (the SDK default) | `http://127.0.0.1:8791` |
-| MCP gateway (`AA_GATEWAY_URL`) | `https://accreditedagentic.web.app/mcp` | `http://127.0.0.1:8792/mcp` |
+| Dashboard (`AA_APP_URL`) | `https://accreditedagentic.com` | `http://127.0.0.1:5183` |
+| API (`AA_BASE_URL`) | `https://accreditedagentic.com` (the SDK needs no setting for it) | `http://127.0.0.1:8791` |
+| MCP gateway (`AA_GATEWAY_URL`) | `https://accreditedagentic.com/mcp` | `http://127.0.0.1:8792/mcp` |
 | Needs | Node 20+ or Python 3.9+, and an account | Node 20.19+, Java 17+ (emulators; run here with 21), Python 3.9+ for the Python SDK |
 
 The TypeScript SDK is on npm. The Python SDK is not on PyPI yet and installs from the site
@@ -29,7 +29,7 @@ dashboard shows it. Nothing is blocked on this path; enforcement is in the full 
 
 ### 1. Create an account and get a key
 
-1. Open `https://accreditedagentic.web.app/sign-up`. Enter your name, an email address and a password of
+1. Open `https://accreditedagentic.com/sign-up`. Enter your name, an email address and a password of
    at least 10 characters, and choose **Create account**. Follow the link in the confirmation email: an
    unconfirmed account cannot change anything.
 2. Enter an **Organization name** and **Time zone** and choose **Create organization**. You are its owner.
@@ -56,7 +56,7 @@ npm install @accreditedagentic/sdk
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl
+.venv/bin/pip install https://accreditedagentic.com/sdk/accredited_agentic-0.2.0-py3-none-any.whl
 ```
 
 Neither SDK has dependencies. The Python package is not on PyPI yet, so it installs from the site. The site

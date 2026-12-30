@@ -9,7 +9,7 @@ service can change or lose data. Read [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.m
 
 ## Start in five minutes
 
-1. Create a free account at <https://accreditedagentic.web.app> and follow **Get started**: it registers
+1. Create a free account at <https://accreditedagentic.com> and follow **Get started**: it registers
    an agent and shows its key once.
 2. Install the SDK. TypeScript is on npm; Python is not on PyPI yet, so it installs from the site:
 
@@ -18,10 +18,10 @@ service can change or lose data. Read [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.m
    ```
 
    ```bash
-   python3 -m pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl
+   python3 -m pip install https://accreditedagentic.com/sdk/accredited_agentic-0.2.0-py3-none-any.whl
    ```
 
-   Checksum of the wheel: <https://accreditedagentic.web.app/sdk/SHA256SUMS.txt>.
+   Checksum of the wheel: <https://accreditedagentic.com/sdk/SHA256SUMS.txt>.
 3. Put the key in `AA_API_KEY` and wrap the functions your agent calls as tools:
 
    ```ts
@@ -57,7 +57,7 @@ and cannot be prevented is set out in [docs/TRUST.md](docs/TRUST.md).
 | [packages/sdk-typescript](packages/sdk-typescript) | `@accreditedagentic/sdk` 0.2.0: source, tests, README with the full reference. Node 20 or later, no dependencies |
 | [packages/sdk-python](packages/sdk-python) | `accredited-agentic` 0.2.0: source, tests, README. Python 3.9 or later, no dependencies |
 | [samples](samples) | Two quickstart agents and four policy documents with expected answers |
-| [docs/guides](docs/guides/README.md) | The guides, also published at <https://accreditedagentic.web.app/docs> |
+| [docs/guides](docs/guides/README.md) | The guides, also published at <https://accreditedagentic.com/docs> |
 | [docs/API.md](docs/API.md) | The HTTP API |
 | [docs/TRUST.md](docs/TRUST.md) | What is collected, what is enforced, and what is not |
 

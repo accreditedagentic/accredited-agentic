@@ -19,8 +19,8 @@ python -m pip install accredited-agentic
 ```
 
 The same version is also served by the site, with its checksum in
-`https://accreditedagentic.web.app/sdk/SHA256SUMS.txt`:
-`python -m pip install https://accreditedagentic.web.app/sdk/accredited_agentic-0.2.0-py3-none-any.whl`.
+`https://accreditedagentic.com/sdk/SHA256SUMS.txt`:
+`python -m pip install https://accreditedagentic.com/sdk/accredited_agentic-0.2.0-py3-none-any.whl`.
 From a checkout of the repository,
 `python -m build packages/sdk-python` builds the same wheel into `packages/sdk-python/dist`.
 
