@@ -18,7 +18,7 @@ if (!source.includes(`export const VERSION = '${manifest.version}'`))
 
 // The core and the optional provider adapters. Each adapter is bundled on its own and imports nothing
 // from the core, so `@accreditedagentic/sdk/anthropic` does not load a second copy of it.
-const entries = ['index', 'anthropic', 'openai']
+const entries = ['index', 'anthropic', 'openai', 'reports', 'tools']
 
 rmSync(dist, { recursive: true, force: true })
 const common = { bundle: true, platform: 'neutral', target: 'es2022', logLevel: 'warning' }

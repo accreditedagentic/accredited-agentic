@@ -569,6 +569,57 @@ CommonJS build: each has its own class.
 Browsers: the code runs where `fetch` and `crypto.randomUUID` exist, but an API key in a web page is
 readable by anyone who opens it, and the gateway must allow the page's origin. Server-side use is intended.
 
+## Verify a model assessment report
+
+The registry signs a report about one exact model revision. Check one offline, with a public key you
+obtained earlier from `GET /api/v1/registry/keys`:
+
+```ts
+import { verifyAssessmentReport, verifyArtifactHash } from '@accreditedagentic/sdk/reports'
+
+const result = await verifyAssessmentReport(envelope, { publicKeys: { 'key-id': 'base64-public-key' } })
+// { valid, reason, reportId, keyId, keyStatus, meaning }
+await verifyArtifactHash('/models/model.gguf', envelope.report.artifacts.files[0].sha256)
+```
+
+A valid signature shows the registry issued the report and it is unchanged. It does not show that the
+model is safe, and a report can be superseded or revoked after issue: check its current status with
+`fetchAssessmentReport(reportId)`. This helper ships in the repository and is not in 0.2.0 on npm.
+
+## Check an MCP server's package before you connect it
+
+The Tool Registry publishes static assessments of MCP server packages: what their published code is able
+to do, with the file and line behind each finding. Look one up, check its signature offline, and apply a
+policy you write:
+
+```ts
+import {
+  evaluateToolPolicy,
+  fetchToolAssessment,
+  lookupToolAssessments,
+  verifyToolAssessment,
+} from '@accreditedagentic/sdk/tools'
+
+const [latest] = await lookupToolAssessments({ package: 'npm:some-mcp-server' })
+const assessment = latest ? await fetchToolAssessment(latest.id) : null
+const verified = assessment?.envelope
+  ? await verifyToolAssessment(assessment.envelope, { 'key-id': 'base64-public-key-you-stored' })
+  : null
+
+const decision = evaluateToolPolicy(
+  assessment,
+  { deny: ['EXECUTE_COMMANDS'], requireApproval: ['DELETE_DATA'], requireVerified: true },
+  { verified },
+)
+// decision.outcome: 'allow' | 'approval' | 'deny', with decision.reasons
+```
+
+No key is needed and none is sent. The policy runs in your code and nothing is enforced for you: the
+gateway does not read registry findings. A package with no assessment is refused by default, an `unknown`
+result is never read as "no", and `allow` means the policy found no reason to refuse in a static assessment
+of one file. It does not mean the tool is safe. See `docs/TOOL_ASSESSMENT_FORMAT.md`. This helper ships in
+the repository and is not in 0.2.0 on npm.
+
 ## Development
 
 ```bash

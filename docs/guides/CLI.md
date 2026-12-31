@@ -372,6 +372,53 @@ definition opens one incident and tells the organization's members; nothing is b
 JSON: `{ ok, command: "mcp snapshot", source, serverId, status, created, snapshotId, setHash, toolCount, comparedTo, diff: { added, removed, changed: [{ name, parts }], unchanged, identical } | null, findings, findingCounts, findingsTruncated, failOn, failing, incident: { id, opened } | null, note }`.
 `diff` is `null` while nothing is approved.
 
+### `aa tools`
+
+The Tool Registry from a terminal. No account and no key for any of it. See
+[the Tool Registry](../TOOL_REGISTRY.md) for what an assessment is and where it stops.
+
+```bash
+aa tools search filesystem --capability DELETE_DATA      # search the public registry
+aa tools inspect npm:@modelcontextprotocol/server-filesystem
+aa tools scan npm:some-mcp-server@1.2.3 --deny EXECUTE_COMMANDS
+aa tools scan ./dist/my-server-1.0.0.tgz --out scan.json
+aa tools verify assessment.json --key "$AA_TOOLS_PUBLIC_KEY" --artifact ./package.tgz
+aa tools audit npm:a npm:b pypi:c --policy tool-policy.json
+```
+
+| Command | Network | Exit 1 when |
+|---|---|---|
+| `search <words>` | the registry | never (0 matches is exit 0) |
+| `inspect <npm:name \| pypi:name \| ta_…>` | the registry | there is no assessment |
+| `scan <npm:name[@v] \| pypi:name[==v] \| file>` | npm or PyPI for a name; none for a file | a `--deny` capability is found |
+| `verify <file>` | none with `--key` or `--keys`; the registry otherwise, and for `--online` | the signature, statement or file hash does not check out, or `--online` finds it withdrawn |
+| `audit <package>...` | the registry | the policy refuses a package (`--strict`: or one needs approval) |
+
+`scan` downloads the published package (up to 30 MB), checks it against the digest the package registry
+publishes, and parses its JavaScript, TypeScript and Python files. Nothing is installed, imported or run.
+Its result is a local analysis: it is not signed and is not an Accredited Agentic assessment. A `--deny`
+capability the analysis could not rule out is printed as such and is not a pass.
+
+`verify` takes a downloaded assessment or its envelope. `--key <base64>` is the signer's public key that
+you stored earlier (`--key-id` names it), `--keys <file>` a stored list (`{ "<key id>": "<base64>" }`).
+With neither, the key is fetched from the registry in the same run, which the output calls the weaker
+check. `--artifact <file>` or `--sha256 <hex>` also requires that the assessment is about your file.
+
+`audit` applies a policy you write to the registry's assessment of each package. The policy file is the
+one the SDKs take (`deny`, `requireApproval`, `onMissing`, `onUnknown`, `requireVerified`,
+`requireCompleteCoverage`, `minEvidenceLevel`, `maxAgeDays`); `--deny`, `--require-approval`,
+`--on-missing`, `--on-unknown` and `--require-verified` add to it. A package with no assessment is refused
+unless the policy says otherwise. A name pinned to a version (`npm:a@1.2.3`) needs an assessment of that
+version. The last lines list what the packages add up to together.
+
+Nothing here enforces anything: your pipeline acts on the exit code. "No reason to refuse" is your policy
+applied to a static assessment, not a statement that a tool is safe.
+
+JSON: `search` `{ total, items }`; `inspect` `{ found, assessment }`; `scan`
+`{ denied, notRuledOut, source, sha256, size, format, analysis }`; `verify`
+`{ valid, reason, keyId, keySource, developmentKey, assessmentId, subject, checkedFileHash, status }`;
+`audit` `{ policy, results: [{ package, assessmentId, version, outcome, reasons }], combinations }`.
+
 ### `aa agents show [<agent id>]`
 
 Reads the key's own agent (`GET /agents/{id}`): name, reference, status, environment, mode and assigned
@@ -415,7 +462,7 @@ names the page, and exits 2 with `error.code` `MEMBER_CREDENTIAL_REQUIRED` (JSON
 
 ## In CI
 
-`aa validate`, `aa test`, `aa scan` and `aa mcp check --file` need no key and no network, so they run on every pull request,
+`aa validate`, `aa test`, `aa scan`, `aa mcp check --file` and `aa tools scan <file>` need no key and no network, so they run on every pull request,
 including ones from forks. The example assumes the built program was copied into the project as
 `tools/aa.js` (`@aa/cli` is not published to npm).
 

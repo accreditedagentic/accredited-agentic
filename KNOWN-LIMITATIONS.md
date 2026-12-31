@@ -180,3 +180,40 @@ check the code; then fix whichever is wrong.
   as "verified". The review is this service's own automated pipeline, the registry has only run locally
   with synthetic models, and none of it is deployed. The home page says so while no version has been
   reviewed; the rest of that wording is awaiting the owner's decision.
+
+## Agent Directory, model catalog and evaluations
+
+- **Off by default.** The directory, the catalog and scheduled discovery do nothing until an administrator enables them. Nothing has been ingested into the hosted project.
+- **A directory listing is a software project found in public sources.** It is not an agent that Accredited Agentic has registered, monitored or evaluated unless the listing says so. Discovery reads GitHub, npm and PyPI only.
+- **The directory misses projects and cannot always say what kind a project is.** In the measured run about 41% of listings had no kind, and some well-known agent projects fell below the relevance gate.
+- **A catalog entry is the provider's metadata.** No file of a catalog-only model has been downloaded, hashed or scanned. A licence class describes the declared licence; the licence text has not been read.
+- **No behavioural evaluation has been run.** The framework and its suites exist; no model has been evaluated with them. The suites are small and self-written, and no evaluation can show the absence of hidden behaviours.
+- **A valid report signature shows who issued a report and that it is unchanged.** It does not show the model is safe. Reports have only been signed with a local development key.
+
+## Tool Registry
+
+Built and tested on local emulators. Not deployed and not switched on.
+
+- **An assessment is static analysis of one package file.** Nothing is run. It cannot see what a server does
+  at run time, what its dependencies do, or what a remote service does with a request. A finding says the
+  code is able to do something, not that it does so or that doing so is harmful.
+- **"Not found" is limited to the analyzed files**, and is only stated for capabilities reached through a
+  small set of well-known APIs. For the rest, no evidence is reported as unknown. Unknown and not assessed
+  never mean "no".
+- **The rules are wrong sometimes.** On six hand-written packages they give no false result, but those were
+  written by the authors of the rules. The first run on 42 real packages produced wrong findings that were
+  then corrected. Error rates on real packages have not been measured against independent ground truth.
+- **No sandbox testing and no human review.** Evidence levels L2 and L3 are defined and nothing reaches them.
+- **Python analysis is lexical**, not a full parse. JavaScript and TypeScript are parsed with the TypeScript
+  compiler. Minified or bundled code, very large single files and code loaded by a computed name reduce
+  coverage, and the assessment says so when that happens.
+- **Tool definitions are read from source.** They may differ from what the running server lists.
+- **Publisher, name, description and license are as the package registry gives them.** None is verified.
+- **Most listed servers cannot be assessed.** Of 112,496 MCP Registry entries read on 30 December 2026,
+  80,982 are remote-only or use a package type the scanner does not read.
+- **Signatures prove origin and integrity, not correctness.** No production signing key exists yet; the
+  local development key's signatures prove nothing.
+- **Nothing is enforced.** The policy helpers and `aa tools audit` evaluate a policy you write and return an
+  outcome. The MCP gateway does not read registry findings.
+- **No popularity data.** The registry collects no download or usage counts.
+

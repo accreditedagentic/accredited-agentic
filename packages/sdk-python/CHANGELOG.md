@@ -3,6 +3,15 @@
 All notable changes to the Accredited Agentic Python SDK. Versions follow semantic versioning; while the
 version is below 1.0 a minor release may change behaviour, and this file says where.
 
+## Unreleased
+
+In the repository, not in a published package.
+
+- `accredited_agentic.tools`: `lookup_tool_assessments`, `fetch_tool_assessment`, `fetch_tool_registry_keys`,
+  `verify_tool_assessment` (offline check of a signed tool assessment, DSSE and in-toto),
+  `evaluate_tool_policy` (a capability policy you write, evaluated in your code; nothing is enforced) and
+  `risky_tool_combinations`. No key is used. Existing names are unchanged.
+
 ## 0.2.0
 
 First distributable beta. Targets server API v1.

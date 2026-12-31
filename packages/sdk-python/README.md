@@ -625,6 +625,59 @@ except AccreditedError as e:
 |---|---|---|
 | 0.2.x | v1 | 3.9 or later. The unit suite was run on 3.9, 3.11 and 3.14 for this release |
 
+## Verify a model assessment report
+
+The registry signs a report about one exact model revision. Check one offline, with a public key you
+obtained earlier from `GET /api/v1/registry/keys`:
+
+```python
+from accredited_agentic import verify_assessment_report, verify_artifact_hash
+
+result = verify_assessment_report(envelope, {"key-id": "base64-public-key"})
+# ReportVerification(valid, reason, report_id, key_id, key_status, meaning)
+verify_artifact_hash("/models/model.gguf", envelope["report"]["artifacts"]["files"][0]["sha256"])
+```
+
+A valid signature shows the registry issued the report and it is unchanged. It does not show that the
+model is safe, and a report can be superseded or revoked after issue: check its current status with
+`fetch_assessment_report(report_id)`.
+
+## Check an MCP server's package before you connect it
+
+The Tool Registry publishes static assessments of MCP server packages: what their published code is able
+to do, with the file and line behind each finding. Look one up, check its signature offline, and apply a
+policy you write:
+
+```python
+from accredited_agentic.tools import (
+    evaluate_tool_policy,
+    fetch_tool_assessment,
+    lookup_tool_assessments,
+    verify_tool_assessment,
+)
+
+found = lookup_tool_assessments(package="pypi:some-mcp-server")
+assessment = fetch_tool_assessment(found[0]["id"]) if found else None
+verified = (
+    verify_tool_assessment(assessment["envelope"], {"key-id": "base64-public-key-you-stored"})
+    if assessment and assessment.get("envelope")
+    else None
+)
+
+decision = evaluate_tool_policy(
+    assessment,
+    {"deny": ["EXECUTE_COMMANDS"], "require_approval": ["DELETE_DATA"], "require_verified": True},
+    verified=verified,
+)
+# decision.outcome: "allow" | "approval" | "deny", with decision.reasons
+```
+
+No key is needed and none is sent. The policy runs in your code and nothing is enforced for you: the
+gateway does not read registry findings. A package with no assessment is refused by default, an `unknown`
+result is never read as "no", and `allow` means the policy found no reason to refuse in a static assessment
+of one file. It does not mean the tool is safe. See `docs/TOOL_ASSESSMENT_FORMAT.md`. This module ships in
+the repository; the package is not on PyPI.
+
 ## Development
 
 ```bash

@@ -3,6 +3,15 @@
 All notable changes to the Accredited Agentic TypeScript SDK. Versions follow semantic versioning; while
 the version is below 1.0 a minor release may change behaviour, and this file says where.
 
+## Unreleased
+
+In the repository, not in a published package.
+
+- `@accreditedagentic/sdk/tools`: `lookupToolAssessments`, `fetchToolAssessment`, `fetchToolRegistryKeys`,
+  `verifyToolAssessment` (offline check of a signed tool assessment, DSSE and in-toto), `evaluateToolPolicy`
+  (a capability policy you write, evaluated in your code; nothing is enforced) and `riskyToolCombinations`.
+  No key is used. Existing entry points are unchanged.
+
 ## 0.2.0
 
 First distributable beta. Targets server API v1.

@@ -32,7 +32,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./anthropic": "./src/anthropic.ts",
-    "./openai": "./src/openai.ts"
+    "./openai": "./src/openai.ts",
+    "./reports": "./src/reports.ts",
+    "./tools": "./src/tools.ts"
   },
   "publishConfig": {
     "main": "./dist/index.cjs",
@@ -69,7 +71,27 @@
           "default": "./dist/openai.cjs"
         }
       },
-      "./package.json": "./package.json"
+      "./package.json": "./package.json",
+      "./reports": {
+        "import": {
+          "types": "./dist/reports.d.ts",
+          "default": "./dist/reports.js"
+        },
+        "require": {
+          "types": "./dist/reports.d.cts",
+          "default": "./dist/reports.cjs"
+        }
+      },
+      "./tools": {
+        "import": {
+          "types": "./dist/tools.d.ts",
+          "default": "./dist/tools.js"
+        },
+        "require": {
+          "types": "./dist/tools.d.cts",
+          "default": "./dist/tools.cjs"
+        }
+      }
     }
   },
   "files": [
